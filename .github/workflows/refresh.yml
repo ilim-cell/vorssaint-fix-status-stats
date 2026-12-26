@@ -2,7 +2,7 @@ name: Refresh
 
 on:
   schedule:
-    - cron: '23 * * * *'
+    - cron: '8,23,38,53 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -23,7 +23,7 @@ jobs:
         run: |
           mkdir out
           python3 fix_status_stats.py out/fix-status.svg
-      # One commit on its own branch, replaced each time, so hourly refreshes
+      # One commit on its own branch, replaced each time, so frequent refreshes
       # leave no history behind.
       - name: Publish it
         run: |
