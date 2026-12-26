@@ -8,4 +8,4 @@ Shows what [vorssaint/vorssaint-utils](https://github.com/vorssaint/vorssaint-ut
 - **Blocked bot runs:** `pull_request_target` runs of `issue-fix-status.yml` that ended as a startup failure.
 - **PRs merged:** all PRs merged since the block.
 
-A workflow redraws the graphic about every 15 minutes and puts it on the `output` branch. It reads public data only. To draw it yourself, sign in to `gh` and run `python3 fix_status_stats.py`.
+A workflow redraws the graphic about every 15 minutes and puts it on the `output` branch. Each run waits, then starts the next one. To stop it, disable **Update graphic** in the Actions tab and cancel the waiting run. It reads public data only. To draw it yourself, sign in to `gh` and run `python3 fix_status_stats.py`.

@@ -1,22 +1,43 @@
 name: Update graphic
 
+# Keeps itself going. GitHub's schedule never fired in this repository, so each
+# run draws the graphic, waits, and starts the next run.
+#
+# The wait is the timer on the `pause` environment (Settings > Environments),
+# so no machine runs in between. Change the interval there.
+#
+# There is only ever one chain. A run started by hand, by a push or by the
+# schedule replaces the one that is waiting and carries on from there.
+#
+# To stop it, disable this workflow in the Actions tab and cancel the run that
+# is waiting.
+
 on:
-  schedule:
-    - cron: '*/15 * * * *'
   workflow_dispatch:
+    inputs:
+      chained:
+        description: Set by the previous run. Leave off.
+        type: boolean
+        default: false
   push:
     branches: [main]
+  schedule:
+    # Only picks the chain up again if it ever breaks.
+    - cron: '0 */6 * * *'
 
-permissions:
-  contents: write
+permissions: {}
 
+# The next run lets the one that started it finish. Any other run takes over.
 concurrency:
   group: update-graphic
+  cancel-in-progress: ${{ !inputs.chained }}
 
 jobs:
-  refresh:
+  draw:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Draw the graphic
@@ -37,3 +58,19 @@ jobs:
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
               commit -qm 'Refresh the graphic'
           git push -f origin output
+
+  next:
+    name: Wait, then start the next run
+    needs: draw
+    # Also after a failed draw, so one bad run does not end the chain.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: pause
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh workflow run update-graphic.yml --ref main -f chained=true
