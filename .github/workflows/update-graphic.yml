@@ -45,15 +45,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir out
-          python3 fix_status_stats.py out/fix-status.svg
+          python3 fix_status_stats.py out
       # One commit on its own branch, replaced each time, so frequent refreshes
       # leave no history behind.
       - name: Publish it
         run: |
-          cp out/fix-status.svg "$RUNNER_TEMP/"
+          cp -R out "$RUNNER_TEMP/"
           git switch --orphan output
-          cp "$RUNNER_TEMP/fix-status.svg" .
-          git add fix-status.svg
+          cp "$RUNNER_TEMP"/out/* .
+          git add fix-status.svg days.json
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
               commit -qm 'Refresh the graphic'
