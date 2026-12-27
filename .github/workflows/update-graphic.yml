@@ -1,7 +1,7 @@
 name: Update graphic
 
-# Keeps itself going. GitHub's schedule never fired in this repository, so each
-# run draws the graphic, waits, and starts the next run.
+# Keeps itself going. GitHub's schedule starts hours late in this repository, so
+# each run draws the graphic, waits, and starts the next run.
 #
 # The wait is the timer on the `pause` environment (Settings > Environments),
 # so no machine runs in between. Change the interval there.
@@ -73,4 +73,10 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: gh workflow run update-graphic.yml --ref main -f chained=true
+        # GitHub refuses now and then, and one refusal would end the chain.
+        run: |
+          for wait in 0 10 20 40 80; do
+            sleep "$wait"
+            gh workflow run update-graphic.yml --ref main -f chained=true && exit 0
+          done
+          exit 1
