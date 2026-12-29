@@ -1,6 +1,7 @@
 # Vorssaint fix-status stats
 
-<img src="https://raw.githubusercontent.com/ilim-cell/vorssaint-fix-status-stats/output/fix-status.svg" width="700" alt="Open issues not labelled, blocked bot runs and PRs merged since 2 December 2026">
+> [!WARNING]
+> <img src="https://raw.githubusercontent.com/ilim-cell/vorssaint-fix-status-stats/output/fix-status.svg" width="700" alt="Open issues not labelled, blocked bot runs and PRs merged since 2 December 2026">
 
 Shows what [vorssaint/vorssaint-utils](https://github.com/vorssaint/vorssaint-utils) has missed since GitHub blocked `pull_request_target`, as described in [issue 5473](https://github.com/vorssaint/vorssaint-utils/issues/5473). This is not an official Vorssaint project.
 
